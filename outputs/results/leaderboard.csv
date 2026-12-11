@@ -1,7 +1,7 @@
 rank,ai_key,ai_name,model_name,algorithm,mean_rmse,std_rmse,train_time_sec,predict_time_sec,status
-1.0,claude,Claude,Claude Hybrid Blend (Lasso + ElasticNet + SVR + GradientBoosting + HistGradientBoosting),Weighted average ensemble: regularised linear + RBF-kernel SVR + gradient-boosted trees,0.119081,0.022826,116.058,1.407,SUCCESS
-2.0,chatgpt,ChatGPT,ChatGPT HousePrice v1,Weighted Voting Ensemble,0.12967,0.023144,80.471,1.659,SUCCESS
-,gemini,Gemini,Domain-Engineered Multi-Family Stacking Regressor (RidgeCV + LassoCV + ElasticNetCV + HistGradientBoosting + ExtraTrees),"Stacking ensemble with RidgeCV, LassoCV, ElasticNetCV, HistGradientBoosting, and ExtraTrees",,,493.725,2.557,NOT RUN
+1.0,chatgpt,ChatGPT,ChatGPT HousePrice v1,Weighted Voting Ensemble,0.12967,0.023144,80.471,1.659,SUCCESS
+2.0,gemini,Gemini,Domain-Engineered Multi-Family Stacking Regressor (RidgeCV + LassoCV + ElasticNetCV + HistGradientBoosting + ExtraTrees),"Stacking ensemble with RidgeCV, LassoCV, ElasticNetCV, HistGradientBoosting, and ExtraTrees",0.131331,0.032001,570.554,3.093,SUCCESS
+,claude,Claude,Claude Hybrid Blend (Lasso + ElasticNet + SVR + GradientBoosting + HistGradientBoosting),Weighted average ensemble: regularised linear + RBF-kernel SVR + gradient-boosted trees,,,116.058,1.407,RUNNING
 ,deepseek,DeepSeek,—,—,,,,,FAILED
 ,antigravity,Antigravity,—,—,,,,,NOT PROVIDED
 ,github_copilot,GitHub Copilot,—,—,,,,,NOT PROVIDED

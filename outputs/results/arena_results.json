@@ -6,8 +6,8 @@
     "random_state": 42,
     "metric": "RMSE on log1p(SalePrice)"
   },
-  "last_evaluation_time": "2026-12-11 06:28:33 UTC",
-  "total_evaluation_time_sec": 691.66,
+  "last_evaluation_time": "2026-12-11 06:38:07 UTC",
+  "total_evaluation_time_sec": 774.717,
   "competitors": {
     "chatgpt": {
       "ai_key": "chatgpt",
@@ -62,20 +62,27 @@
     "gemini": {
       "ai_key": "gemini",
       "ai_name": "Gemini",
-      "status": "NOT RUN",
+      "status": "SUCCESS",
       "source_hash": "3b19fdeaabfd66fb19121fcad49408e8912d14be02633aa92bf838427bfc9cf6",
-      "mean_rmse": null,
-      "std_rmse": null,
-      "fold_rmses": [],
+      "mean_rmse": 0.131331,
+      "std_rmse": 0.032001,
+      "fold_rmses": [
+        0.128456,
+        0.113939,
+        0.193611,
+        0.115245,
+        0.105406
+      ],
       "completed_fold_rmses": [
         0.128456,
         0.113939,
         0.193611,
-        0.115245
+        0.115245,
+        0.105406
       ],
-      "train_time_sec": 493.725,
-      "predict_time_sec": 2.557,
-      "evaluation_time_sec": null,
+      "train_time_sec": 570.554,
+      "predict_time_sec": 3.093,
+      "evaluation_time_sec": 573.963,
       "metadata": {
         "ai_name": "Gemini",
         "model_name": "Domain-Engineered Multi-Family Stacking Regressor (RidgeCV + LassoCV + ElasticNetCV + HistGradientBoosting + ExtraTrees)",
@@ -101,12 +108,12 @@
         "description": "Leakage-free pipeline combining structural missing-value semantics, fold-scoped neighborhood LotFrontage imputation, ordinal quality mapping, interaction features (TotalSF, TotalBath, Qual_x_TotalSF), RobustScaler preprocessing, and a 5-model StackingRegressor."
       },
       "error": null,
-      "evaluated_at": null
+      "evaluated_at": "2026-12-11 06:38:07 UTC"
     },
     "claude": {
       "ai_key": "claude",
       "ai_name": "Claude",
-      "status": "SUCCESS",
+      "status": "RUNNING",
       "source_hash": "c331de4c570f76696afca2487c273766a21f4d6e3afa6499eb231753f07562e0",
       "mean_rmse": 0.119081,
       "std_rmse": 0.022826,
