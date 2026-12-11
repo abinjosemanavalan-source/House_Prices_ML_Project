@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Model Arena — House Price Prediction</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" onerror="window.chartJsLoadError = true"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="arena-header">
+      <div class="header-left">
+        <div class="brand-badge">5-FOLD CV • LOG1P(SALEPRICE) RMSE</div>
+        <h1>AI MODEL ARENA</h1>
+        <p class="subtitle">HOUSE PRICE PREDICTION — INDEPENDENT AI COMPETITION</p>
+        <p class="competition-name">House Prices – Advanced Regression Techniques</p>
+      </div>
+      <div class="header-meta">
+        <div class="meta-pill">
+          <span class="meta-label">Competition Status</span>
+          <span id="hdr-comp-status" class="meta-value status-pill status-idle">IDLE</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Dataset Status</span>
+          <span id="hdr-dataset-status" class="meta-value">Checking...</span>
+        </div>
+        <div class="meta-pill">
+          <span class="meta-label">Last Evaluation</span>
+          <span id="hdr-last-eval" class="meta-value">—</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Action Controls -->
+    <section class="controls-bar">
+      <div class="controls-group">
+        <button id="btn-run-all" class="btn btn-primary">RUN ALL MODELS</button>
+        <div class="select-run-group">
+          <select id="select-model" aria-label="Select AI Model">
+            <option value="chatgpt">ChatGPT</option>
+            <option value="gemini">Gemini</option>
+            <option value="claude">Claude</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="antigravity">Antigravity</option>
+            <option value="github_copilot">GitHub Copilot</option>
+          </select>
+          <button id="btn-run-selected" class="btn btn-secondary">RUN SELECTED MODEL</button>
+        </div>
+        <button id="btn-refresh" class="btn btn-ghost">REFRESH RESULTS</button>
+        <button id="btn-view-details" class="btn btn-ghost">VIEW MODEL DETAILS</button>
+      </div>
+      <div class="controls-group">
+        <select id="select-submission-model" aria-label="Select evaluated model for submission">
+          <option value="best">Best ranked model</option>
+          <option value="chatgpt">ChatGPT</option>
+          <option value="gemini">Gemini</option>
+          <option value="claude">Claude</option>
+          <option value="deepseek">DeepSeek</option>
+          <option value="antigravity">Antigravity</option>
+          <option value="github_copilot">GitHub Copilot</option>
+        </select>
+        <button id="btn-gen-submission" class="btn btn-accent">GENERATE BEST MODEL SUBMISSION</button>
+      </div>
+    </section>
+
+    <!-- Live Feedback Banner -->
+    <div id="feedback-banner" class="feedback-banner hidden" role="status"></div>
+
+    <!-- Submission Result Banner -->
+    <div id="submission-banner" class="submission-banner hidden"></div>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="summary-card">
+        <span class="summary-label">Total AI Competitors</span>
+        <span id="sum-total" class="summary-value">6</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Models Succeeded</span>
+        <span id="sum-success" class="summary-value text-green">0</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Failed Models</span>
+        <span id="sum-failed" class="summary-value text-red">0</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Best Validation RMSE</span>
+        <span id="sum-best-rmse" class="summary-value text-cyan">—</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-label">Total Evaluation Time</span>
+        <span id="sum-total-time" class="summary-value">—</span>
+      </div>
+    </section>
+
+    <!-- AI Competitor Cards -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>AI Competitors</h2>
+        <span class="section-hint">Sequential 5-fold KFold (shuffle=True, random_state=42)</span>
+      </div>
+      <div id="competitor-cards" class="competitor-grid"></div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Leaderboard</h2>
+        <span class="section-hint">Click column headers to sort • Lower RMSE is better</span>
+      </div>
+      <div class="table-wrap">
+        <table id="leaderboard-table">
+          <thead>
+            <tr>
+              <th data-sort="rank">Rank</th>
+              <th data-sort="ai_name">AI Assistant</th>
+              <th data-sort="model_name">Model</th>
+              <th data-sort="algorithm">Algorithm</th>
+              <th data-sort="mean_rmse">Mean RMSE</th>
+              <th data-sort="std_rmse">Std RMSE</th>
+              <th data-sort="train_time_sec">Training Time</th>
+              <th data-sort="status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Visualizations -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Performance Analytics</h2>
+        <span class="section-hint">Live metrics from backend evaluation results</span>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Mean Validation RMSE (Lower is Better)</h3>
+          <canvas id="chart-rmse"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Training Time (seconds, 5 folds)</h3>
+          <canvas id="chart-train-time"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Prediction Time (seconds, 5 folds)</h3>
+          <canvas id="chart-pred-time"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Individual Fold Performance (Folds 1–5)</h3>
+          <canvas id="chart-folds"></canvas>
+        </div>
+        <div class="chart-card chart-wide">
+          <h3>Model Performance Consistency (Mean RMSE vs Std RMSE)</h3>
+          <canvas id="chart-consistency"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Detailed Model Comparison -->
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Detailed Model Comparison</h2>
+        <span class="section-hint">Select two or more competitors to compare side by side</span>
+      </div>
+      <div id="compare-selector" class="compare-selector"></div>
+      <div id="compare-container" class="table-wrap"></div>
+    </section>
+  </div>
+
+  <!-- Modal for View Model Details -->
+  <div id="detail-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Model Details</h3>
+        <button id="modal-close" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

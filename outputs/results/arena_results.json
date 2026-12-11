@@ -1,0 +1,208 @@
+{
+  "competition": "House Prices - Advanced Regression Techniques",
+  "cv_config": {
+    "n_splits": 5,
+    "shuffle": true,
+    "random_state": 42,
+    "metric": "RMSE on log1p(SalePrice)"
+  },
+  "last_evaluation_time": "2026-12-11 06:28:33 UTC",
+  "total_evaluation_time_sec": 691.66,
+  "competitors": {
+    "chatgpt": {
+      "ai_key": "chatgpt",
+      "ai_name": "ChatGPT",
+      "status": "SUCCESS",
+      "source_hash": "7a0179f239f34132242cfae68d660b1ed3050cbd348e0515e132418e0584e025",
+      "mean_rmse": 0.12967,
+      "std_rmse": 0.023144,
+      "fold_rmses": [
+        0.133332,
+        0.117852,
+        0.172336,
+        0.119807,
+        0.105023
+      ],
+      "completed_fold_rmses": [
+        0.133332,
+        0.117852,
+        0.172336,
+        0.119807,
+        0.105023
+      ],
+      "train_time_sec": 80.471,
+      "predict_time_sec": 1.659,
+      "evaluation_time_sec": 83.167,
+      "metadata": {
+        "ai_name": "ChatGPT",
+        "model_name": "ChatGPT HousePrice v1",
+        "algorithm": "Weighted Voting Ensemble",
+        "features_used": [],
+        "feature_engineering": [
+          "TotalSF",
+          "TotalBathrooms",
+          "TotalPorchSF",
+          "HouseAge",
+          "RemodelAge",
+          "GarageAge",
+          "QualityArea"
+        ],
+        "preprocessing": [
+          "Median numerical imputation",
+          "Missing-value indicators",
+          "Categorical missing-value imputation",
+          "One-hot encoding",
+          "Numerical standardization"
+        ],
+        "description": ""
+      },
+      "error": null,
+      "evaluated_at": "2026-12-11 06:28:33 UTC"
+    },
+    "gemini": {
+      "ai_key": "gemini",
+      "ai_name": "Gemini",
+      "status": "NOT RUN",
+      "source_hash": "3b19fdeaabfd66fb19121fcad49408e8912d14be02633aa92bf838427bfc9cf6",
+      "mean_rmse": null,
+      "std_rmse": null,
+      "fold_rmses": [],
+      "completed_fold_rmses": [
+        0.128456,
+        0.113939,
+        0.193611,
+        0.115245
+      ],
+      "train_time_sec": 493.725,
+      "predict_time_sec": 2.557,
+      "evaluation_time_sec": null,
+      "metadata": {
+        "ai_name": "Gemini",
+        "model_name": "Domain-Engineered Multi-Family Stacking Regressor (RidgeCV + LassoCV + ElasticNetCV + HistGradientBoosting + ExtraTrees)",
+        "algorithm": "Stacking ensemble with RidgeCV, LassoCV, ElasticNetCV, HistGradientBoosting, and ExtraTrees",
+        "features_used": [
+          "Raw 80-column Ames house feature set"
+        ],
+        "feature_engineering": [
+          "Structural missing-value handling",
+          "Fold-learned Neighborhood LotFrontage imputation",
+          "Ordinal quality and finish encoding",
+          "TotalSF, TotalFinishedSF, TotalBath, and porch area",
+          "House/remodel age and presence indicators",
+          "Quality-area and quality-condition interactions",
+          "Cyclical month encoding"
+        ],
+        "preprocessing": [
+          "Median numerical imputation",
+          "Robust scaling",
+          "Most-frequent categorical imputation",
+          "One-hot encoding"
+        ],
+        "description": "Leakage-free pipeline combining structural missing-value semantics, fold-scoped neighborhood LotFrontage imputation, ordinal quality mapping, interaction features (TotalSF, TotalBath, Qual_x_TotalSF), RobustScaler preprocessing, and a 5-model StackingRegressor."
+      },
+      "error": null,
+      "evaluated_at": null
+    },
+    "claude": {
+      "ai_key": "claude",
+      "ai_name": "Claude",
+      "status": "SUCCESS",
+      "source_hash": "c331de4c570f76696afca2487c273766a21f4d6e3afa6499eb231753f07562e0",
+      "mean_rmse": 0.119081,
+      "std_rmse": 0.022826,
+      "fold_rmses": [
+        0.12472,
+        0.100181,
+        0.16083,
+        0.110635,
+        0.099038
+      ],
+      "completed_fold_rmses": [
+        0.12472,
+        0.100181,
+        0.16083,
+        0.110635,
+        0.099038
+      ],
+      "train_time_sec": 116.058,
+      "predict_time_sec": 1.407,
+      "evaluation_time_sec": 117.587,
+      "metadata": {
+        "ai_name": "Claude",
+        "model_name": "Claude Hybrid Blend (Lasso + ElasticNet + SVR + GradientBoosting + HistGradientBoosting)",
+        "algorithm": "Weighted average ensemble: regularised linear + RBF-kernel SVR + gradient-boosted trees",
+        "features_used": [],
+        "feature_engineering": [
+          "TotalSF, TotalBath, TotalPorchSF, BsmtFinSF, LivAreaPerRoom",
+          "HouseAge, RemodAge, IsRemodeled, IsNewSale",
+          "OverallQual x GrLivArea, OverallQual x TotalSF, OverallQual x OverallCond, OverallQual^2",
+          "ExterScore, KitchenScore, GarageScore",
+          "Has2ndFloor, HasBsmt, HasGarage, HasFireplace, HasPool, HasPorch"
+        ],
+        "preprocessing": [
+          "Context-aware structural-NaN resolution (None/0 only when companion columns confirm absence)",
+          "LotFrontage imputed by per-Neighborhood median learned on the training fold",
+          "Ordinal mapping of quality/condition/exposure/finish grades",
+          "MSSubClass, MoSold, YrSold treated as categorical",
+          "Median / most-frequent imputation for genuine gaps (fit per fold)",
+          "log1p of skewed (|skew| > 0.75) non-negative numerics, skew list learned per fold",
+          "Numeric features clipped to the training-fold [min, max] (prevents linear extrapolation blow-ups)",
+          "RobustScaler (linear) / StandardScaler (kernel) scaling",
+          "One-hot (min_frequency=3, handle_unknown='ignore') for linear/kernel models",
+          "Ordinal encoding with unknown -> -1 for tree models"
+        ],
+        "description": "log1p(SalePrice) is close to linear in size and quality, so regularised linear models (Lasso, ElasticNet) on carefully cleaned, de-skewed features capture most of the signal; an RBF SVR adds smooth non-linearity. Gradient boosting (Huber loss, robust to residual outliers) and HistGradientBoosting capture thresholds and interactions such as neighbourhood x quality and cannot extrapolate wildly. Linear and tree out-of-fold errors correlate only ~0.87, so a fixed weighted average beats every single member (~0.003 RMSE) without the extra cost and fold-level noise of a stacked meta-learner. Two partial sales of >4000 sq ft houses dominate CV error, so they are removed from each training fold and linear inputs are clipped to the training range. Everything runs on CPU with scikit-learn in well under 8 GB RAM."
+      },
+      "error": null,
+      "evaluated_at": "2026-12-11 04:32:09 UTC"
+    },
+    "deepseek": {
+      "ai_key": "deepseek",
+      "ai_name": "DeepSeek",
+      "status": "FAILED",
+      "source_hash": "dd04188911256ba8c2c9311d97fa0622d1cd36178a6cb028daaaee57162fb3dc",
+      "mean_rmse": null,
+      "std_rmse": null,
+      "fold_rmses": [],
+      "completed_fold_rmses": [],
+      "train_time_sec": null,
+      "predict_time_sec": null,
+      "evaluation_time_sec": 0.0,
+      "metadata": null,
+      "error": "RuntimeError: Blocked unsafe top-level execution: creates reports directory at import and lacks required Arena build_model() / get_metadata() interface",
+      "evaluated_at": "2026-12-11 04:32:09 UTC"
+    },
+    "antigravity": {
+      "ai_key": "antigravity",
+      "ai_name": "Antigravity",
+      "status": "NOT PROVIDED",
+      "source_hash": null,
+      "mean_rmse": null,
+      "std_rmse": null,
+      "fold_rmses": [],
+      "completed_fold_rmses": [],
+      "train_time_sec": null,
+      "predict_time_sec": null,
+      "evaluation_time_sec": null,
+      "metadata": null,
+      "error": "model.py is empty (0 bytes).",
+      "evaluated_at": null
+    },
+    "github_copilot": {
+      "ai_key": "github_copilot",
+      "ai_name": "GitHub Copilot",
+      "status": "NOT PROVIDED",
+      "source_hash": null,
+      "mean_rmse": null,
+      "std_rmse": null,
+      "fold_rmses": [],
+      "completed_fold_rmses": [],
+      "train_time_sec": null,
+      "predict_time_sec": null,
+      "evaluation_time_sec": null,
+      "metadata": null,
+      "error": "No model.py provided in competitor directory.",
+      "evaluated_at": null
+    }
+  }
+}

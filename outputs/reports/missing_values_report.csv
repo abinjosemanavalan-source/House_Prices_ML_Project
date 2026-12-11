@@ -1,0 +1,35 @@
+feature,dtype,train_missing_count,train_missing_pct,test_missing_count,test_missing_pct,missing_type,recommended_strategy
+PoolQC,str,1453,99.52,1456,99.79,Structural NA (No Pool),Fill with 'None'
+MiscFeature,str,1406,96.3,1408,96.5,Structural NA (No Misc Feature),Fill with 'None'
+Alley,str,1369,93.77,1352,92.67,Structural NA (No Alley Access),Fill with 'None'
+Fence,str,1179,80.75,1169,80.12,Structural NA (No Fence),Fill with 'None'
+MasVnrType,str,872,59.73,894,61.27,Structural NA (No Masonry Veneer),Fill with 'None'
+FireplaceQu,str,690,47.26,730,50.03,Structural NA (No Fireplace),Fill with 'None'
+LotFrontage,float64,259,17.74,227,15.56,True Missing (Unavailable),Impute median by Neighborhood inside CV pipeline
+GarageYrBlt,float64,81,5.55,78,5.35,Structural NA (No Garage),Fill with 0 or indicator + median inside CV
+GarageFinish,str,81,5.55,78,5.35,Structural NA (No Garage),Fill with 'None'
+GarageQual,str,81,5.55,78,5.35,Structural NA (No Garage),Fill with 'None'
+GarageCond,str,81,5.55,78,5.35,Structural NA (No Garage),Fill with 'None'
+GarageType,str,81,5.55,76,5.21,Structural NA (No Garage),Fill with 'None'
+BsmtExposure,str,38,2.6,44,3.02,Structural NA (No Basement / No Exposure),Fill with 'None' (check 1-off discrepancy)
+BsmtFinType2,str,38,2.6,42,2.88,Structural NA (No Basement),Fill with 'None' (check 1-off discrepancy)
+BsmtCond,str,37,2.53,45,3.08,Structural NA (No Basement),Fill with 'None'
+BsmtQual,str,37,2.53,44,3.02,Structural NA (No Basement),Fill with 'None'
+BsmtFinType1,str,37,2.53,42,2.88,Structural NA (No Basement),Fill with 'None'
+MasVnrArea,float64,8,0.55,15,1.03,Likely No Veneer / Missing,"Fill 0 when MasVnrType=='None', else median inside CV"
+Electrical,str,1,0.07,0,0.0,True Missing (Unavailable),Impute mode ('SBrkr') inside CV pipeline
+MSZoning,str,0,0.0,4,0.27,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+Utilities,str,0,0.0,2,0.14,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+BsmtFullBath,int64,0,0.0,2,0.14,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+BsmtHalfBath,int64,0,0.0,2,0.14,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+Functional,str,0,0.0,2,0.14,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+Exterior1st,str,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+Exterior2nd,str,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+BsmtFinSF1,int64,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+BsmtFinSF2,int64,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+BsmtUnfSF,int64,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+TotalBsmtSF,int64,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+KitchenQual,str,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+GarageCars,int64,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+GarageArea,int64,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
+SaleType,str,0,0.0,1,0.07,True Missing (Test/Rare),Impute median (numeric) or mode (categorical) inside CV pipeline
